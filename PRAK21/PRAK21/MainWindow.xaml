@@ -1,0 +1,99 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PRAK21"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="PRAK21.MainWindow"
+        Title="Дисциплины" Height="420" Width="600" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <local:StatusToColorConverter x:Key="StatusToColorConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,5,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="Дисциплины" Grid.Row="0" Margin="0,0,0,10">
+                <ListBox ItemsSource="{Binding FilteredDisciplines}" SelectedItem="{Binding SelectedDiscipline}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightSteelBlue" BorderThickness="1" CornerRadius="3" Margin="2" Padding="5">
+                                <Grid Width="240">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="100" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Medium" VerticalAlignment="Center" Grid.Column="0"/>
+                                    <Rectangle Fill="{Binding IsPassed, Converter={StaticResource StatusToColorConverter}}" 
+                                               Height="20" Grid.Column="1" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Content="Изменить статус" Command="{Binding ChangeStatusCommand}" Margin="0,0,5,0" Height="30" Grid.Column="0"/>
+                <Button Content="Удалить" Command="{Binding DeleteCommand}" Margin="5,0,0,0" Height="30" Grid.Column="1"/>
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+
+            <GroupBox Header="Фильтр" Margin="0,0,0,10">
+                <StackPanel Margin="5">
+                    <RadioButton Content="Все" IsChecked="{Binding FilterAll}" Margin="0,4"/>
+                    <RadioButton Content="Успешно сданные" IsChecked="{Binding FilterPassed}" Margin="0,4"/>
+                    <RadioButton Content="Не сданные дисциплины" IsChecked="{Binding FilterNotPassed}" Margin="0,4"/>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Content="Сохранить" Margin="0,0,5,0" Height="30" Grid.Column="0"/>
+                        <Button Content="Отобразить" Command="{Binding ApplyFilterCommand}" Margin="5,0,0,0" Height="30" Grid.Column="1"/>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Добавить дисциплину">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Дисциплина" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                    <TextBox Text="{Binding NewDisciplineName, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Margin="0,5,0,5" Height="22"/>
+
+                    <TextBlock Text="Статус" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,5,10,5"/>
+                    <ComboBox SelectedValue="{Binding NewDisciplineStatus}" SelectedValuePath="Content" Grid.Row="1" Grid.Column="1" Margin="0,5,0,5" Height="22">
+                        <ComboBoxItem Content="False"/>
+                        <ComboBoxItem Content="True"/>
+                    </ComboBox>
+
+                    <Button Content="Добавить" Command="{Binding AddCommand}" Grid.Row="2" Grid.Column="1" Margin="0,15,0,0" Height="30" HorizontalAlignment="Right" Width="100"/>
+                </Grid>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>

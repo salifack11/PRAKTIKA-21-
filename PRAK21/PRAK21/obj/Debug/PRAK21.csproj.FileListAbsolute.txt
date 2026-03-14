@@ -1,0 +1,16 @@
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.csproj.AssemblyReference.cache
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\MainWindow.g.cs
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\App.g.cs
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21_MarkupCompile.cache
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21_MarkupCompile.lref
+C:\Users\anbre\source\repos\PRAK21\PRAK21\bin\Debug\PRAK21.exe.config
+C:\Users\anbre\source\repos\PRAK21\PRAK21\bin\Debug\PRAK21.exe
+C:\Users\anbre\source\repos\PRAK21\PRAK21\bin\Debug\PRAK21.pdb
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\MainWindow.baml
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.g.resources
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.Properties.Resources.resources
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.csproj.GenerateResource.cache
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.csproj.CoreCompileInputs.cache
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.exe
+C:\Users\anbre\source\repos\PRAK21\PRAK21\obj\Debug\PRAK21.pdb
